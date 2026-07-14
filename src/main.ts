@@ -1683,20 +1683,27 @@ function drawCircle(x: number, y: number, r: number, color: string, alpha = 1): 
 }
 
 function render(): void {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
   ctx.imageSmoothingEnabled = false;
   ctx.fillStyle = COLORS.bg;
   ctx.fillRect(0, 0, STAGE_W, STAGE_H);
 
   if (state === 'title') {
     renderTitle();
+    ctx.restore();
     return;
   }
   if (state === 'howto') {
     renderHowTo();
+    ctx.restore();
     return;
   }
   if (state === 'gameover') {
     renderGameOver();
+    ctx.restore();
     return;
   }
 
@@ -1721,6 +1728,7 @@ function render(): void {
   if (state === 'cleared') {
     renderCleared();
   }
+  ctx.restore();
 }
 
 function renderMaze(): void {
@@ -2218,7 +2226,13 @@ function renderHowTo(): void {
 }
 
 function renderGameOver(): void {
-  drawRect(0, 0, STAGE_W, STAGE_H, 'rgba(3, 6, 12, 0.92)');
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  // Solid background
+  ctx.fillStyle = '#03060c';
+  ctx.fillRect(0, 0, STAGE_W, STAGE_H);
 
   ctx.font = '56px monospace';
   ctx.fillStyle = COLORS.flarefish;
@@ -2243,6 +2257,7 @@ function renderGameOver(): void {
       ctx.fillText('◀', STAGE_W / 2 + 100, y);
     }
   }
+  ctx.restore();
 }
 
 function renderCountdown(): void {
